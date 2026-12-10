@@ -1,57 +1,55 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import '../App.css';
 
 function MovieDetails() {
-    
-    //gets movie id from url
     const { movieId } = useParams();
-    const [movie, setMovie] = useState('');
+    const navigate = useNavigate();
+    const [result, setResult] = useState(null);
+    const [deleteError, setDeleteError] = useState('');
+    const [deleting, setDeleting] = useState(false);
 
-    //loads movie 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/movies/' + movieId)
-            .then(res => setMovie(res.data))
-            .catch(err => console.error('Error fetching movie'));
+        const controller = new AbortController();
+        axios.get('http://localhost:5000/api/movies/' + movieId, { signal: controller.signal })
+            .then(({ data }) => setResult({ movieId, movie: data }))
+            .catch(error => {
+                if (controller.signal.aborted) return;
+                const message = error.response?.status === 404 ? 'Movie not found.' : 'Could not load this movie.';
+                setResult({ movieId, error: message });
+            });
+        return () => controller.abort();
     }, [movieId]);
 
-    //Delete Movie
     async function deleteMovie() {
+        if (!window.confirm('Delete this movie from the catalog?')) return;
+        setDeleteError('');
+        setDeleting(true);
         try {
-            const response = await fetch("http://localhost:5000/api/movies/" + movieId, {
-                method: "DELETE"
-            });
-
-            if (response.ok) {
-                alert("Movie deleted.");
-                setMovie('');
-            } else {
-                throw new Error("Delete failed");
-            }
-        } catch (err) {
-            alert("Cannot delete movie.");
-            console.error(err);
+            await axios.delete('http://localhost:5000/api/movies/' + movieId);
+            navigate('/');
+        } catch {
+            setDeleteError('Could not delete this movie.');
+            setDeleting(false);
         }
     }
 
-    //shows movie info and error if needed
+    if (result?.movieId !== movieId) return <p role="status">Loading movie…</p>;
+    if (result.error) return <p role="alert">{result.error}</p>;
+
+    const { movie } = result;
     return (
-        <>
-            <h1>Movie Details</h1>
-            {movie ? (
-                <>
-                    <p>Title: {movie.title}</p>
-                    <p>Genre: {movie.genre}</p>
-                    <p>Year: {movie.year}</p>
-                    <p>Description: {movie.description}</p>
-                    <Link to={`/edit/${movie._id}`}>Edit Movie</Link>
-                    <button onClick={deleteMovie}>Delete movie</button>
-                </>
-            ) : (
-                <p>Movie not found.</p>
-            )}
-        </>
+        <article className="movie-details">
+            <p className="movie-meta">{movie.genre} · {movie.year}</p>
+            <h1>{movie.title}</h1>
+            <p>{movie.description}</p>
+            <div className="actions">
+                <Link className="button" to={`/edit/${movie._id}`}>Edit Movie</Link>
+                <button className="secondary" onClick={deleteMovie} disabled={deleting}>Delete Movie</button>
+            </div>
+            {deleteError && <p role="alert">{deleteError}</p>}
+        </article>
     );
 }
 

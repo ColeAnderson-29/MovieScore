@@ -26,24 +26,24 @@ function AddMovie() {
     //Movie form
     return (
         <form className="form-container" onSubmit={handleSubmit}>
-            <h2>Add Movie</h2>
-            <p><input
+            <h1>Add Movie</h1>
+            <p><label>Title<input
                 type="text"
                 name="title"
                 value={movie.title}
                 onChange={handleChange}
                 placeholder="Title"
                 required
-            /></p>
-            <p><select name="genre" value={movie.genre} onChange={handleChange} required>
+            /></label></p>
+            <p><label>Genre<select name="genre" value={movie.genre} onChange={handleChange} required>
                 <option value="">Select Genre</option>
                 <option value="Action">Action</option>
                 <option value="Comedy">Comedy</option>
                 <option value="Drama">Drama</option>
                 <option value="Horror">Horror</option>
                 <option value="Sci-Fi">Sci-Fi</option>
-            </select></p>
-            <p><input
+            </select></label></p>
+            <p><label>Release year<input
                 type="number"
                 name="year"
                 value={movie.year}
@@ -52,8 +52,8 @@ function AddMovie() {
                 min="1900"
                 max="2027"
                 required
-            /></p>
-            <p><textarea
+            /></label></p>
+            <p><label>Description<textarea
                 name="description"
                 value={movie.description}
                 onChange={handleChange}
@@ -61,7 +61,7 @@ function AddMovie() {
                 rows="5"
                 cols="30"
                 required
-            ></textarea></p>
+            ></textarea></label></p>
             <button type="submit">Save Movie</button>
         </form>
     );

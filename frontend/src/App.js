@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
 import Home from './pages/Home';
 import MovieDetails from './pages/MovieDetails';
 import AddMovie from './pages/AddMovie';
@@ -10,15 +10,18 @@ function App() {
   return (
     <Router>
       <nav className="navbar">
-        <Link to="/">Home</Link>
-        <Link to="/add">Add Movie</Link>
+        <Link className="brand" to="/">MovieScore</Link>
+        <NavLink to="/" end>Browse</NavLink>
+        <NavLink to="/add">Add Movie</NavLink>
       </nav>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/movies/:movieId" element={<MovieDetails />} />
-        <Route path="/add" element={<AddMovie />} />
-        <Route path="/edit/:movieId" element={<EditMovie />} />
-      </Routes>
+      <main className="page-shell">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/movies/:movieId" element={<MovieDetails />} />
+          <Route path="/add" element={<AddMovie />} />
+          <Route path="/edit/:movieId" element={<EditMovie />} />
+        </Routes>
+      </main>
     </Router>
   );
 }
