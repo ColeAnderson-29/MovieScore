@@ -6,17 +6,29 @@ MovieScore is a MERN web app for browsing movies, sharing ratings and reviews, a
 
 Use Node.js 22 or later, npm, and either a running local MongoDB instance or a MongoDB Atlas database.
 
+Clone the team repository and open the project folder in VS Code. Replace `REPO_URL` with the team repository's clone URL and use the branch selected for submission.
+
+```sh
+git clone REPO_URL MovieScore
+cd MovieScore
+```
+
 In one terminal at the repository root:
 
 ```sh
 cd backend
 npm ci
-cp .env.example .env
-npm run seed
-npm start
+cp -n .env.example .env
 ```
 
-The example configuration uses the local `moviescore` database. For Atlas, set `MONGODB_URI` in `backend/.env` to the connection URI for your demo database before running the seed and starting the server. Keep this file out of Git. The seed adds six movies across five genres and preserves existing records with the same title and year. The API listens on port 5000 by default. Open [API health](http://localhost:5000/api/health) to confirm MongoDB is connected.
+Open `backend/.env` in VS Code. For local MongoDB running on port 27017, keep the example values. For Atlas, set `MONGODB_URI` to the connection URI for the team's demo database before running these commands.
+
+```sh
+npm run seed
+npm run seed
+npm start
+
+Keep `backend/.env` private and include `backend/.env.example` in the submission. The seed adds up to six movies across five genres and preserves existing records with the same title and year. An immediate second run should report zero additions. The API listens on port 5000 by default. [API health](http://localhost:5000/api/health) should return HTTP `200` and `{"database":"connected"}` when MongoDB is connected.
 
 In a second terminal at the repository root:
 
@@ -35,7 +47,18 @@ Open [MovieScore](http://localhost:3000). The frontend currently calls the API o
 3. Add a temporary movie, return to Browse to find it, edit its description on the details page, and reload to confirm the change persisted.
 4. Delete that temporary movie and verify that it no longer appears in Browse.
 
-React Router handles navigation. Axios sends catalog requests to the Express API under `/api`. The movie router uses the Mongoose `Movie` model to read and write documents in MongoDB. The review router and `Review` model are present. Account integration supplies the referenced `User` model and authenticated request user required by the review routes.
+React Router handles navigation. Axios sends catalog requests to Express under `/api`. The movie router uses the Mongoose `Movie` model to read and write documents in MongoDB.
+
+**Pending team integration** The review router and `Review` model are present. Registration, sign-in, a registered `User` model, authenticated review writes, the review UI and average rating, and the personal watchlist still need integrationin this checkout. Verify each feature in the submission branch before recording its demo.
+
+From `frontend/`, run:
+
+```sh
+npm run build
+npm test -- --watchAll=false
+```
+
+The existing smoke test uses a mocked catalog response. Use the browser walkthrough to verify the live API and database.
 
 ## Team roles
 
@@ -48,7 +71,7 @@ React Router handles navigation. Axios sends catalog requests to the Express API
 
 ## Presentation
 
-YouTube link pending team recording.
+**Final YouTube URL: [REPLACE WITH THE TEAM'S FINAL YOUTUBE URL]**
 
 ### Dominic’s slides and speaker notes
 
@@ -58,7 +81,7 @@ YouTube link pending team recording.
 - Scan movie cards for title, genre, and year.
 - Open a movie for its description and catalog actions.
 
-*Speaker notes (~45 seconds).* “I worked on the shared styling. From Browse, I can search for Arrival or narrow the list to Sci-Fi. The cards show the same three details so they're easy to scan, and opening a title gives me the description and edit and delete actions. The catalog grid adjusts as the screen gets narrower, and the controls have visible focus states for keyboard navigation.”
+*Speaker notes (~35 seconds).* “I worked on the shared styling for Browse, movie details, and the forms. I’ll type Arrival and select Sci-Fi so you can see both filters work together. Each card puts the title, genre, and year in the same place. When I open a card, I can read the description and see the available actions. At phone width, the filters stack and the cards fit the screen. I can also tab through Browse and see where the keyboard focus is.”
 
 **Slide 2 — Running the demo locally**
 
@@ -66,6 +89,6 @@ YouTube link pending team recording.
 - Axios calls the Express routes under `/api`.
 - The seed script adds six demo movies across five genres.
 
-*Speaker notes (~45 seconds).* “I set up the Express server and MongoDB connection. The server reads the connection URI from its environment and waits for MongoDB before accepting requests. When the Browse page loads, Axios calls the movie endpoint and Mongoose reads the movie documents. The seed gives us enough titles and genres to show both filters, and rerunning it preserves matching entries.”
+*Speaker notes (~35 seconds).* “I set up Express to read the MongoDB URI from the backend environment and connect before listening. When Browse loads, Axios sends a GET request to `/api/movies`. Express passes it to Giovanni’s router, and Mongoose reads the catalog from MongoDB. Before the demo I run the seed, which matches movies by title and year. A second run preserves existing records and any edits we’ve made. I can open `/api/health` to show that the database is connected.”
 
 Before Giovanni submits, add the YouTube link, include the slide deck in the ZIP, and exclude both `node_modules` directories and local environment files. Each teammate submits their confidential peer review separately.
