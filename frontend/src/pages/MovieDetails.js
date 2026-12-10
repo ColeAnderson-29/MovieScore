@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getMoviePoster } from './moviePosters';
+import ReviewSection from "../ReviewSection";
 import '../App.css';
 
 function MovieDetails() {
@@ -82,6 +83,7 @@ function MovieDetails() {
                     />
                 )}
             </div>
+            <ReviewSection movieId={movie._id} />
         </>
     );
 }
