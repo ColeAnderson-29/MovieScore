@@ -12,7 +12,7 @@ function App() {
       <nav className="navbar">
         <Link className="brand" to="/">MovieScore</Link>
         <NavLink to="/" end>Browse</NavLink>
-        <NavLink to="/add">Add Movie</NavLink>
+        <NavLink className="nav-action" to="/add">Add Movie</NavLink>
       </nav>
       <main className="page-shell">
         <Routes>

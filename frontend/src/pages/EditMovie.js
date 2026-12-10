@@ -1,17 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import '../App.css';
 
 function EditMovie() {
     const { movieId } = useParams();
+    const navigate = useNavigate();
     const [movie, setMovie] = useState({ title: '', genre: '', year: '', description: '' });
 
-    //Loads Movie
+    const [loadState, setLoadState] = useState(null);
+
     useEffect(() => {
-        axios.get('http://localhost:5000/api/movies/' + movieId)
-            .then(res => setMovie(res.data))
-            .catch(err => console.error('Error fetching movie'));
+        const controller = new AbortController();
+
+        axios.get('http://localhost:5000/api/movies/' + movieId, {
+            signal: controller.signal
+        })
+            .then(res => {
+                setMovie(res.data);
+                setLoadState({ movieId });
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) {
+                    setLoadState({ movieId, error: 'Could not load this movie.' });
+                }
+            });
+
+        return () => controller.abort();
     }, [movieId]);
 
     //Saves typing
@@ -25,16 +40,28 @@ function EditMovie() {
         e.preventDefault();
         try {
             await axios.put("http://localhost:5000/api/movies", movie);
-            alert("Movie updated successfully.");
+            navigate('/', { replace: true });
         } catch (err) {
             alert("Cannot update movie.");
             console.error(err);
         }
     };
+    if (loadState?.movieId !== movieId) {
+        return <p role="status">Loading movie...</p>;
+    }
+
+    if (loadState.error) {
+        return <p role="alert">{loadState.error}</p>;
+    }
 
     //Movie form
     return (
-        <form className="form-container" onSubmit={handleSubmit}>
+        <>
+            <Link className="back-link" to="/">
+                <span aria-hidden="true">←</span> Back to Browse
+            </Link>
+            <form className="form-container" onSubmit={handleSubmit}>
+        
             <h1>Edit Movie</h1>
             <p><label>Title<input
                 type="text"
@@ -72,7 +99,8 @@ function EditMovie() {
                 required
             ></textarea></label></p>
             <button type="submit">Save Movie</button>
-        </form>
+            </form>
+        </>
     );
 }
 

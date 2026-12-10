@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { Link, useNavigate } from 'react-router-dom';
 import '../App.css';
 
 function AddMovie() {
+    const navigate = useNavigate();
     const [movie, setMovie] = useState({ title: '', genre: '', year: '', description: '' });
 
     //Saves typing
@@ -15,9 +17,8 @@ function AddMovie() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const response = await axios.post('http://localhost:5000/api/movies', movie);
-            alert(response.data.title + ' saved successfully');
-            setMovie({ title: '', genre: '', year: '', description: '' });
+            await axios.post('http://localhost:5000/api/movies', movie);
+            navigate('/', { replace: true });
         } catch (error) {
             alert('Error saving movie');
         }
@@ -25,7 +26,13 @@ function AddMovie() {
 
     //Movie form
     return (
-        <form className="form-container" onSubmit={handleSubmit}>
+        <>
+            <Link className="back-link" to="/">
+                <span aria-hidden="true">←</span> Back to Browse
+            </Link>
+
+            <form className="form-container" onSubmit={handleSubmit}>
+
             <h1>Add Movie</h1>
             <p><label>Title<input
                 type="text"
@@ -63,7 +70,8 @@ function AddMovie() {
                 required
             ></textarea></label></p>
             <button type="submit">Save Movie</button>
-        </form>
+            </form>
+        </>
     );
 }
 

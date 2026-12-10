@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { getMoviePoster } from './moviePosters';
 import '../App.css';
 
 function MovieDetails() {
@@ -35,21 +36,53 @@ function MovieDetails() {
         }
     }
 
-    if (result?.movieId !== movieId) return <p role="status">Loading movie…</p>;
-    if (result.error) return <p role="alert">{result.error}</p>;
+    const backLink = (
+        <Link className='back-link' to="/">
+            <span aria-hidden='true'>←</span> Back to Browse
+        </Link>
+    );
+
+    if (result?.movieId !== movieId) {
+        return <>{backLink}<p role="status">Loading movie...</p></>;
+    }
+
+    if (result.error) {
+        return <>{backLink}<p role="alert">{result.error}</p></>;
+    }
 
     const { movie } = result;
+    const poster = getMoviePoster(movie);
+
     return (
-        <article className="movie-details">
-            <p className="movie-meta">{movie.genre} · {movie.year}</p>
-            <h1>{movie.title}</h1>
-            <p>{movie.description}</p>
-            <div className="actions">
-                <Link className="button" to={`/edit/${movie._id}`}>Edit Movie</Link>
-                <button className="secondary" onClick={deleteMovie} disabled={deleting}>Delete Movie</button>
+        <>
+            {backLink}
+            
+            <div className="movie-detail-layout">
+                <article className="movie-details">
+                    <p className="movie-meta">{movie.genre} · {movie.year}</p>
+                    <h1>{movie.title}</h1>
+                    <p className="movie-description">{movie.description}</p>
+                    <div className="actions">
+                        <Link className="button button-secondary" to={`/edit/${movie._id}`}>Edit Movie</Link>
+                        <button type="button" className="danger" onClick={deleteMovie} disabled={deleting}>
+                            {deleting ? 'Deleting...' : 'Delete Movie'}
+                        </button>
+                    </div>
+                    {deleteError && <p role="alert">{deleteError}</p>}
+                </article>
+
+                {poster && (
+                    <img
+                        className="movie-detail-poster"
+                        src={poster}
+                        alt={`Poster for ${movie.title}`}
+                        width="400"
+                        height="600"
+                        onError={(event) => { event.currentTarget.hidden = true; }}
+                    />
+                )}
             </div>
-            {deleteError && <p role="alert">{deleteError}</p>}
-        </article>
+        </>
     );
 }
 
