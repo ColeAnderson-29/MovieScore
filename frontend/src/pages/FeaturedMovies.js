@@ -24,7 +24,7 @@ export default function FeaturedMovies({ movies }) {
         return () => window.clearInterval(timer);
     },  [rotating, hovered, focused, count]);
 
-        if (count == 0) return null;
+        if (count === 0) return null;
 
         const activeIndex = index % count;
         const movie = featured[activeIndex];
