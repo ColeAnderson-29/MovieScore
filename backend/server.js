@@ -20,7 +20,7 @@ app.get('/api/health', (req, res) => {
 });
 app.use('/api', movies);
 app.use('/api', reviews);
-app.use('/api', watchlist);
+app.use('/api/watchlist', watchlist);
 app.use('/api/auth', authRoutes);
 app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 app.use((err, req, res, next) => {

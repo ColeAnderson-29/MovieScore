@@ -7,7 +7,7 @@ router.use((req, res, next) => {
     next();
 });
 
-router.get('/watchlist', async (req, res) => {
+router.get('/', async (req, res) => {
     try {
         const user = await User.findById(req.user._id).populate('watchlist');
         res.status(200).json(user.watchlist);
@@ -17,7 +17,7 @@ router.get('/watchlist', async (req, res) => {
     }
 });
 
-router.post('/watchlist/:movieId', async (req, res) => {
+router.post('/:movieId', async (req, res) => {
     try {
         await User.findByIdAndUpdate(req.user._id, {
             $addToSet: { watchlist: req.params.movieId }
@@ -29,7 +29,7 @@ router.post('/watchlist/:movieId', async (req, res) => {
     }
 });
 
-router.delete('/watchlist/:movieId', async (req, res) => {
+router.delete('/:movieId', async (req, res) => {
     try {
         await User.findByIdAndUpdate(req.user._id, {
             $pull: { watchlist: req.params.movieId }
