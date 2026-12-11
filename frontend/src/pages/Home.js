@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import FeaturedMovies from './FeaturedMovies';
+import { useAuth } from '../AuthContext';
 import '../App.css';
 
 const demoPosters = {
@@ -14,6 +15,7 @@ const demoPosters = {
 };
 
 function Home() {
+    const { user, isInWatchlist, toggleWatchlist } = useAuth();
     const [status, setStatus] = useState("loading");
     const [movies, setMovies] = useState([]);
     const [search, setSearch] = useState("");
@@ -88,6 +90,17 @@ function Home() {
                                     backgroundImage: `url("${process.env.PUBLIC_URL}/posters/${poster}")`
                                 } : undefined}
                             />
+                            {user && (
+                                <button
+                                    type="button"
+                                    className="watchlist-toggle"
+                                    title={isInWatchlist(movie._id) ? 'Remove from Watchlist' : 'Add to Watchlist'}
+                                    aria-label={isInWatchlist(movie._id) ? 'Remove from Watchlist' : 'Add to Watchlist'}
+                                    onClick={() => toggleWatchlist(movie._id)}
+                                >
+                                    {isInWatchlist(movie._id) ? '✓' : '+'}
+                                </button>
+                            )}
                             <div className="card-caption">
                                 <h2><Link to={`/movies/${movie._id}`}>{movie.title}</Link></h2>
                                 <p>{movie.genre} · {movie.year}</p>
