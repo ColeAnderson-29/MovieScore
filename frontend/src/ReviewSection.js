@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./ReviewSection.css";
 const API_URL = "http://localhost:5000/api";
+axios.defaults.withCredentials = true;
 function ReviewSection({movieId}) {
     const [rating, setRating] = useState("5");
     const [comment, setComment] = useState("");

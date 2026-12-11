@@ -4,7 +4,6 @@ const Review = require('../models/review');
 
 router.get('/reviews/:movieId', async(req, res) => {
     try {
-        //make sure field name is actually username and model is User
         const reviews = await Review.find({movie: req.params.movieId}).populate('user', 'username');
         res.status(200).json(reviews);
     } catch(err) {
@@ -27,6 +26,7 @@ router.post('/reviews', async(req, res) => {
         });
 
         await newReview.save();
+        await newReview.populate('user', 'username');
         res.status(201).json(newReview);
     } catch(err) {
         console.error('Error adding review:', err);
