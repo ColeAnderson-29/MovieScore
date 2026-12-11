@@ -72,23 +72,3 @@ The existing smoke test uses a mocked catalog response. Use the browser walkthro
 ## Presentation
 
 **Final YouTube URL: [REPLACE WITH THE TEAM'S FINAL YOUTUBE URL]**
-
-### Dominic’s slides and speaker notes
-
-**Slide 1 — Browsing the catalog**
-
-- Search by title and filter by genre.
-- Scan movie cards for title, genre, and year.
-- Open a movie for its description and catalog actions.
-
-*Speaker notes (~35 seconds).* “I worked on the shared styling for Browse, movie details, and the forms. I’ll type Arrival and select Sci-Fi so you can see both filters work together. Each card puts the title, genre, and year in the same place. When I open a card, I can read the description and see the available actions. At phone width, the filters stack and the cards fit the screen. I can also tab through Browse and see where the keyboard focus is.”
-
-**Slide 2 — Running the demo locally**
-
-- Express connects to MongoDB before listening.
-- Axios calls the Express routes under `/api`.
-- The seed script adds six demo movies across five genres.
-
-*Speaker notes (~35 seconds).* “I set up Express to read the MongoDB URI from the backend environment and connect before listening. When Browse loads, Axios sends a GET request to `/api/movies`. Express passes it to Giovanni’s router, and Mongoose reads the catalog from MongoDB. Before the demo I run the seed, which matches movies by title and year. A second run preserves existing records and any edits we’ve made. I can open `/api/health` to show that the database is connected.”
-
-Before Giovanni submits, add the YouTube link, include the slide deck in the ZIP, and exclude both `node_modules` directories and local environment files. Each teammate submits their confidential peer review separately.
