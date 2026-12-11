@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { getMoviePoster } from './moviePosters';
+import { useAuth } from '../AuthContext';
 import '../App.css';
 
 const API_URL = 'http://localhost:5000/api';
 
 function Watchlist() {
+    const { toggleWatchlist } = useAuth();
     const [status, setStatus] = useState('loading');
     const [movies, setMovies] = useState([]);
 
@@ -21,7 +23,7 @@ function Watchlist() {
 
     async function removeFromWatchlist(movieId) {
         try {
-            await axios.delete(`${API_URL}/watchlist/${movieId}`);
+            await toggleWatchlist(movieId);
             setMovies(movies.filter(movie => movie._id !== movieId));
         } catch {
             alert('Could not remove this movie from your watchlist.');

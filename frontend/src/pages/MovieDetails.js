@@ -3,9 +3,11 @@ import axios from 'axios';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getMoviePoster } from './moviePosters';
 import ReviewSection from "../ReviewSection";
+import { useAuth } from '../AuthContext';
 import '../App.css';
 
 function MovieDetails() {
+    const { user, isInWatchlist, toggleWatchlist } = useAuth();
     const { movieId } = useParams();
     const navigate = useNavigate();
     const [result, setResult] = useState(null);
@@ -64,6 +66,11 @@ function MovieDetails() {
                     <h1>{movie.title}</h1>
                     <p className="movie-description">{movie.description}</p>
                     <div className="actions">
+                        {user && (
+                            <button type="button" onClick={() => toggleWatchlist(movie._id)}>
+                                {isInWatchlist(movie._id) ? 'Remove from Watchlist' : '+ Watchlist'}
+                            </button>
+                        )}
                         <Link className="button button-secondary" to={`/edit/${movie._id}`}>Edit Movie</Link>
                         <button type="button" className="danger" onClick={deleteMovie} disabled={deleting}>
                             {deleting ? 'Deleting...' : 'Delete Movie'}
